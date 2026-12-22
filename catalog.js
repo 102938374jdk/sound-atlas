@@ -5,6 +5,8 @@ function buildCatalog(SFX, AMB, MUSIC, MORE) {
   out.push(...AMB.map(amb));
   for (const y in SFX) for (const s of SFX[y]) out.push({ k: 'sfx', g: y, n: s[0], y, d: s[1], tg: s[2], l: s[3], o: s[4] });
   if (MORE) { out.push(...MORE.MUSIC.map(m => ({ k: 'music', g: m.g, n: m.n, y: m.y, d: m.d, tg: m.tg, m: m.m }))); out.push(...MORE.AMB.map(amb)); }
+  // 鼓組統一收斂：寧靜／抒情／唯美不用鼓；其餘調小；段落前的過門敲擊全部拿掉
+  for (const o of out) if (o.m) { const m = o.m = { ...o.m }; delete m.fill; if (/寧靜|抒情|唯美/.test(o.g) && !/R&B/.test(o.y)) delete m.dr; else m.dg = +((m.dg || .5) * (/電子|流行|搞笑/.test(o.g) ? .6 : .55)).toFixed(3); m.p = m.p.map(x => x[3] && x[3].dk ? [x[0], x[1], x[2], { ...x[3], dk: +(x[3].dk * .5).toFixed(3) }] : x); }
   return out;
 }
 if (typeof module !== 'undefined') module.exports = buildCatalog;
