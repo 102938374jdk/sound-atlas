@@ -13,7 +13,7 @@ const mp3 = (L, R, f, br) => new Promise((ok, no) => { const p = spawn('ffmpeg',
   for (let i = a; i < z; i++) {
     if (i % sn !== sk) continue;
     if (only && where(id[i]) !== only) continue;
-    const it = cat[i], mf = path.join(root, 'tools/meta', id[i] + '.json'), out = path.join(root, 'audio', id[i] + '.mp3'), src = JSON.stringify(it.k === 'sfx' ? [2, it.l, it.o] : it.m ? [4, it.m] : [it.l, it.o, it.m]);
+    const it = cat[i], mf = path.join(root, 'tools/meta', id[i] + '.json'), out = path.join(root, 'audio', id[i] + '.mp3'), src = JSON.stringify(it.k === 'sfx' ? [2, it.l, it.o] : it.m ? [5, it.m] : [it.l, it.o, it.m]);
     if (!force && fs.existsSync(mf) && fs.existsSync(out) && JSON.parse(fs.readFileSync(mf)).src === src) continue;
     const t0 = Date.now(); let o; try { o = E.render(i); } catch (e) { console.log('錯誤', id[i], it.n, e.message); continue; }
     const { L, R, sections } = o, n = L.length; let p = 0, s = 0, bad = 0, hf = 0, sl = 0, sr = 0, clip = 0;
