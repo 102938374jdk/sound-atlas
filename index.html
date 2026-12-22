@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>聲音圖鑑</title>
-<meta name="claude:search" content="聲音圖鑑：可搜尋的音效與音樂試聽庫，收錄 750 個聲音，包含 558 首長曲目、52 段環境長音與 140 個音效，主題有寧靜、抒情、唯美、恐怖、史詩、東方、搞笑等。輸入風格、情境或樂器就能即時篩選，點一下播放，可拖曳進度、連播、收藏與下載。首頁是各主題的彩色卡片，每個主題有自己的頁面，播放器可收合。Sound effects library, soundboard, music player.">
+<meta name="claude:search" content="聲音圖鑑：可搜尋的音效與音樂試聽庫，收錄 1250 個聲音，包含 1058 首長曲目、52 段環境長音與 140 個音效，主題有寧靜、抒情、唯美、恐怖、史詩、東方、搞笑等。輸入風格、情境或樂器就能即時篩選，點一下播放，可拖曳進度、連播、收藏與下載。首頁是各主題的彩色卡片，每個主題有自己的頁面，播放器可收合。Sound effects library, soundboard, music player.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
@@ -157,16 +157,16 @@ const clock = s => (s / 60 | 0) + ':' + String(s % 60 | 0).padStart(2, '0');
 const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem('sa-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('sa-' + k, JSON.stringify(v)); } catch {} } };
 const IC = { play: '<svg class="i" viewBox="0 0 24 24"><path d="M6 3.5v17L20.5 12z"/></svg>', pause: '<svg class="i" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>', heart: '<svg class="i" viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8.200A5.200 5.200 0 0 1 12 6a5.200 5.200 0 0 1 10 2.200C22 12 19 15.500 12 21z"/></svg>', down: '<svg class="i" viewBox="0 0 24 24"><path d="M10.500 3h3v9h4L12 17.500 6.500 12h4zM4 19h16v2.200H4z"/></svg>' };
 const KIND = { all: '全部', music: '長曲目', amb: '環境長音', sfx: '音效', fav: '我的收藏' };
-const ORD = ['寧靜', '抒情', '唯美', '恐怖', '史詩電影', '東方', 'Lo-fi', '爵士', '古典', '電子', '流行搖滾', '世界', '歡樂搞笑'], KO = { music: 0, amb: 1, sfx: 2 }, oi = d => ORD.indexOf(d.g);
+const ORD = ['寧靜', '讀書專注', 'Lo-fi', '抒情', '唯美', '恐怖', '史詩電影', '東方', '爵士', '古典', '電子', '流行搖滾', '世界', '歡樂搞笑'], KO = { music: 0, amb: 1, sfx: 2 }, oi = d => ORD.indexOf(d.g);
 DATA.sort((a, b) => KO[a.k] - KO[b.k] || oi(a) - oi(b));
 for (const d of DATA) { d.p = [...d.pk].map(c => B64.indexOf(c) / 63); d.hay = (d.n + ' ' + d.g + ' ' + d.y + ' ' + d.tg + ' ' + d.d + ' ' + KIND[d.k]).toLowerCase(); }
 const favs = new Set(mem.get('fav', []));
 /* 每個主題一頁：網址 #id，第 N 頁 #id-N */
 const PAGES = [
-  ['calm', '寧靜', '#2f7f79', '#ffffff', '睡前、冥想、放空時聽'], ['lyric', '抒情', '#b0426a', '#ffffff', '思念、告別、溫暖的情感'], ['beauty', '唯美', '#dcbcea', '#2a1233', '夢幻、空靈、像童話'], ['horror', '恐怖', '#231518', '#ffb3a6', '鬼屋、驚悚、怪談'],
+  ['calm', '寧靜', '#2f7f79', '#ffffff', '睡前、冥想、放空時聽'], ['study', '讀書專注', '#c8dc7a', '#1d2a05', '安靜鋼琴、輕弦樂、專注背景'], ['lyric', '抒情', '#b0426a', '#ffffff', '思念、告別、溫暖的情感'], ['beauty', '唯美', '#dcbcea', '#2a1233', '夢幻、空靈、像童話'], ['horror', '恐怖', '#231518', '#ffb3a6', '鬼屋、驚悚、怪談'],
   ['epic', '史詩電影', '#862c18', '#ffffff', '戰場、冒險、壯闊場面'], ['east', '東方', '#bf3627', '#ffffff', '古風、武俠、和風、仙俠'], ['lofi', 'Lo-fi', '#d39a68', '#2b1705', '讀書、下雨、慵懶節拍'], ['jazz', '爵士', '#243b6b', '#ffffff', '酒吧、咖啡廳、藍調'],
   ['classical', '古典', '#e6d8b8', '#2c2208', '室內樂、圓舞曲、管風琴'], ['electro', '電子', '#4d2bc0', '#ffffff', '合成器、舞曲、遊戲感'], ['rock', '流行搖滾', '#ee6a2c', '#260c00', '搖滾、金屬、放克、嘻哈'], ['world', '世界', '#1d744a', '#ffffff', '凱爾特、拉丁、沙漠、海島'],
-  ['funny', '歡樂搞笑', '#f77fa2', '#36041a', '滑稽、卡通追逐、惡作劇、聖誕'], ['ambience', '環境長音', '#7fc0e6', '#06263a', '雨聲、海浪、爐火、鬼屋'], ['sfx', '音效', '#ffcd1f', '#1a1503', '按鈕、魔法、動物、搞笑'], ['fav', '我的收藏', '#fff3c9', '#1a1503', '你按過愛心的聲音']
+  ['funny', '歡樂搞笑', '#f77fa2', '#36041a', '滑稽、卡通追逐、惡作劇、聖誕'], ['season', '節慶四季', '#1f6f8f', '#ffffff', '聖誕、新春、夏日、四季散步'], ['ambience', '環境長音', '#7fc0e6', '#06263a', '雨聲、海浪、爐火、鬼屋'], ['sfx', '音效', '#ffcd1f', '#1a1503', '按鈕、魔法、動物、搞笑'], ['fav', '我的收藏', '#fff3c9', '#1a1503', '你按過愛心的聲音']
 ].map(([id, g, c, i, t]) => ({ id, g, c, i, t })), PER = 24;
 const items = p => DATA.filter(p.id === 'fav' ? d => favs.has(d.id) : p.id === 'ambience' ? d => d.k === 'amb' : p.id === 'sfx' ? d => d.k === 'sfx' : d => d.k === 'music' && d.g === p.g);
 const S = { q: '', kind: 'all', sub: '', id: '', pg: 1, cur: DATA[0], queue: DATA, chain: false };
@@ -225,9 +225,9 @@ function show(d) {
   S.cur = d; $('dn').textContent = $('mn').textContent = d.n; $('dy').textContent = d.y + (d.bpm ? `，每分鐘 ${d.bpm} 拍` : ''); $('t1').textContent = clock(d.s); $('t0').textContent = '0:00';
   const sec = d.sec || []; $('secs').innerHTML = sec.map((s, i) => { const e = i + 1 < sec.length ? sec[i + 1][1] : d.s; return `<button data-t="${s[1]}" style="left:${s[1] / d.s * 100}%;width:${(e - s[1]) / d.s * 100}%" aria-label="跳到${s[0]} ${clock(s[1])}">${s[0]}</button>`; }).join(''); $('secs').hidden = !sec.length; tick();
 }
-/* 音檔位置：本機全在 audio/；GitHub 因單站容量上限分放三個儲存庫；claude.ai 只放得下 CORE，其餘用同一套引擎在瀏覽器當場合成 */
+/* 音檔位置：本機全在 audio/；GitHub 因單站容量上限分放五個儲存庫；claude.ai 只放得下 CORE，其餘用同一套引擎在瀏覽器當場合成 */
 const CORE = { music: 73, amb: 12, sfx: 999 }, num = d => +d.id.slice(1), core = d => num(d) <= CORE[d.k], live = d => !self.claude || core(d), GH = location.hostname.endsWith('.github.io');
-const file = d => (!GH || core(d) ? 'audio/' : d.k === 'music' && num(d) <= 290 ? '../sound-atlas-audio-1/' : '../sound-atlas-audio-2/') + d.id + '.mp3';
+const file = d => (!GH || core(d) ? 'audio/' : '../sound-atlas-audio-' + (d.k !== 'music' ? 2 : num(d) <= 290 ? 1 : num(d) <= 558 ? 2 : num(d) <= 808 ? 3 : 4) + '/') + d.id + '.mp3';
 let busy = false, wk = null, job = null, src = null; const made = new Map();
 async function worker() {
   if (!src) src = Promise.all(['engine.js', 'catalog-sfx.js', 'catalog-music.js', 'catalog-more.js', 'catalog.js'].map(f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.text(); }))).then(t => URL.createObjectURL(new Blob([t.join('\n;\n') + `
