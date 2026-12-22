@@ -6,8 +6,8 @@ function buildCatalog(SFX, AMB, MUSIC, MORE) {
   for (const y in SFX) for (const s of SFX[y]) out.push({ k: 'sfx', g: y, n: s[0], y, d: s[1], tg: s[2], l: s[3], o: s[4] });
   if (MORE) { out.push(...MORE.MUSIC.map(m => ({ k: 'music', g: m.g, n: m.n, y: m.y, d: m.d, tg: m.tg, m: m.m }))); out.push(...MORE.AMB.map(amb)); }
   // 鼓組統一收斂：寧靜／抒情／唯美不用鼓；其餘調小；段落前的過門敲擊全部拿掉
-  for (const o of out) if (o.m) { const m = o.m = { ...o.m }; delete m.fill; if (/寧靜|抒情|唯美/.test(o.g) && !/R&B/.test(o.y)) delete m.dr; else m.dg = +((m.dg || .5) * (/電子|流行|搞笑/.test(o.g) ? .6 : .55)).toFixed(3); m.p = m.p.map(x => x[3] && x[3].dk ? [x[0], x[1], x[2], { ...x[3], dk: +(x[3].dk * .5).toFixed(3) }] : x); }
-  for (const o of out) if (o.m) { o.m = o.g === 'Lo-fi' ? lofi(o.m) : { ...o.m, p: calm(o) }; }
+  for (const o of out) if (o.m) { const m = o.m = { ...o.m }; delete m.fill; if (/寧靜|抒情|唯美|讀書專注/.test(o.g) && !/R&B/.test(o.y)) delete m.dr; else m.dg = +((m.dg || .5) * (/電子|流行|搞笑/.test(o.g) ? .6 : .55)).toFixed(3); m.p = m.p.map(x => x[3] && x[3].dk ? [x[0], x[1], x[2], { ...x[3], dk: +(x[3].dk * .5).toFixed(3) }] : x); }
+  for (const o of out) if (o.m) { o.m = o.g === 'Lo-fi' || o.m.pno ? lofi(o.m) : { ...o.m, p: calm(o) }; }
   return out;
 }
 // 不吵鬧：撥弦、破音、鋸齒電子音一律換成柔和樂器；只有曲名或曲風就是吉他／民謠的才留（已改柔）木吉他
@@ -25,7 +25,7 @@ function lofi(m) {
   const h = [...m.n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7), lead = (m.p.find(x => x[1] === 'mel') || ['softp'])[0], l2 = (m.p.find(x => x[1] === 'mel' && /cello|clarinet/.test(x[0])) || [h % 2 ? 'cello' : 'clarinet'])[0], jz = /爵士/.test(m.n), r = { ...m, form: ['IABACABO', 'IAABCABO', 'IABCABAO', 'IABACBAO'][h % 4], sb: { I: 4, O: 4 }, soft: 4800, hu: .012 };
   if (m.bpm > 76) r.form = r.form.replace('O', r.form.endsWith('AO') ? 'BO' : 'AO');
   r.p = [['softp', 'lo', 'x', { o: 73, g: .4, rv: .3, lead: /grand|softp/.test(lead) ? lead : 'softp', solo: 'C' }], [l2, 'mel', ['x-------x---x---|x---------------|x-----x-x-------|................', 'x-----------x---|x-------x-------|..x---x---------|................'][h % 2], { o: l2 === 'cello' ? 57 : 64, g: .15, s: 'C', rv: .45 }]];
-  delete r.dr; if (jz || !m.bed && h % 3 === 0) { r.dr = [['AB', { bds: 'x.........x.....', br: '....g.......g...' }]]; r.dg = .06; }
+  delete r.dr; if (!m.pno && (jz || !m.bed && h % 3 === 0)) { r.dr = [['AB', { bds: 'x.........x.....', br: '....g.......g...' }]]; r.dg = .06; }
   return r;
 }
 if (typeof module !== 'undefined') module.exports = buildCatalog;

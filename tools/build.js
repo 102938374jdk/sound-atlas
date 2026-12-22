@@ -8,8 +8,8 @@ const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const mp3 = (L, R, f, br) => new Promise((ok, no) => { const p = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'wav', '-i', 'pipe:0', '-threads', '1', '-c:a', 'libmp3lame', '-b:a', br, '-joint_stereo', '1', f], { stdio: ['pipe', 'inherit', 'inherit'] }); p.on('close', c => c ? no(Error('ffmpeg ' + c)) : ok()); p.stdin.end(Buffer.from(E.wav(L, R))); });
 (async () => {
   const [sk, sn] = (process.argv.find(x => /^--shard=/.test(x)) || '--shard=0/1').slice(8).split('/').map(Number); // 分工：--shard=0/2
-  // --repo=0|1|2：只算放在該儲存庫的音檔（0 主站、1／2 音檔庫），給雲端建置用
-  const only = (process.argv.find(x => /^--repo=/.test(x)) || '').slice(7), where = d => { const n = +d.slice(1); return d[0] === 's' || (d[0] === 'a' ? n <= 12 : n <= 73) ? '0' : d[0] === 'm' && n <= 290 ? '1' : '2'; };
+  // --repo=0～4：只算放在該儲存庫的音檔（0 主站、其餘音檔庫），給雲端建置用
+  const only = (process.argv.find(x => /^--repo=/.test(x)) || '').slice(7), where = d => { const n = +d.slice(1); return d[0] === 's' || (d[0] === 'a' ? n <= 12 : n <= 73) ? '0' : d[0] === 'm' && n <= 290 ? '1' : d[0] !== 'm' || n <= 558 ? '2' : n <= 808 ? '3' : '4'; };
   for (let i = a; i < z; i++) {
     if (i % sn !== sk) continue;
     if (only && where(id[i]) !== only) continue;
